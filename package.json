@@ -2,10 +2,14 @@
   "name": "contextpack",
   "displayName": "ContextPack — Codebase to LLM Prompt Packer",
   "description": "Right-click any files or folders to pack them into a token-counted, .gitignore-aware, secret-redacted Markdown or XML prompt for ChatGPT, Claude & Gemini.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "nanemones",
   "license": "MIT",
   "icon": "icon.png",
+  "bin": {
+    "contextpack": "./src/cli.js",
+    "contextpack-mcp": "./src/mcp.js"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/nanemones/contextpack"

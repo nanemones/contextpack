@@ -16,10 +16,35 @@
 | **Auto Secret & API Key Redaction** (OpenAI, Anthropic, AWS, GitHub, JWT, `.env`) | — | Yes |
 | **Skeleton / Signature-Only Compression** (saves 60–75% tokens on large repos) | — | Yes |
 
-## Install
+## Quick Start (Zero Install — CLI & MCP Server)
 
-- **VS Code / Cursor / Windsurf / Antigravity**: Download `contextpack-1.0.0.vsix` from [GitHub Releases](https://github.com/nanemones/contextpack/releases), then run **Extensions: Install from VSIX...** (or `code --install-extension contextpack-1.0.0.vsix`).
-- **Open VSX Registry**: Publishing to `open-vsx.org` (`nanemones.contextpack`).
+### 1. Instant CLI (No Extension Store Needed)
+```bash
+# Pack current repo into a token-counted Markdown prompt
+npx github:nanemones/contextpack .
+
+# Pro: Claude XML + Auto Secret Redaction + Skeleton Mode
+CONTEXTPACK_LICENSE_KEY=YOUR_KEY npx github:nanemones/contextpack . --xml --redact --skeleton -o prompt.xml
+```
+
+### 2. MCP Server (Claude Desktop / Cursor / Windsurf / Cline)
+Add to your MCP config:
+```json
+{
+  "mcpServers": {
+    "contextpack": {
+      "command": "npx",
+      "args": ["-y", "--package=github:nanemones/contextpack", "contextpack-mcp"],
+      "env": {
+        "CONTEXTPACK_LICENSE_KEY": ""
+      }
+    }
+  }
+}
+```
+
+### 3. VS Code / Cursor / Windsurf Extension (`.vsix`)
+Download `contextpack-1.0.0.vsix` from [GitHub Releases](https://github.com/nanemones/contextpack/releases), then run **Extensions: Install from VSIX...** (or `code --install-extension contextpack-1.0.0.vsix`).
 
 ## Upgrade to Pro
 
