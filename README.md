@@ -49,3 +49,7 @@ Download `contextpack-1.0.0.vsix` from [GitHub Releases](https://github.com/nane
 ## Upgrade to Pro
 
 👉 **[Get ContextPack Pro ($9.99 one-time) on Gumroad](https://nicolastic1642.gumroad.com/l/contextpack-pro)**
+
+## MCP Directory & Inspector
+
+Listed in the [Glama MCP Servers](https://glama.ai/mcp/servers) directory. You can browse its tools (`pack_codebase`, `estimate_tokens`), check its quality score, and test it online using the [Glama MCP Inspector](https://glama.ai/mcp/inspector).
