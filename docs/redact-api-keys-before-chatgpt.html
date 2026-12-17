@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto-Redact API Keys &amp; .env Secrets Before Pasting Code to ChatGPT or Claude — ContextPack</title>
+  <meta name="description" content="Automatically scrub OpenAI keys, Anthropic keys, AWS credentials, GitHub tokens, JWTs, and .env secrets locally before sending code to any LLM." />
+  <link rel="canonical" href="https://nanemones.github.io/contextpack/redact-api-keys-before-chatgpt.html" />
+  <style>
+    :root { --bg:#09090f; --surface:#121321; --border:#252842; --text:#f8fafc; --muted:#94a3b8; --accent:#818cf8; --amber:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:780px; margin:0 auto; padding:48px 20px 80px; }
+    h1 { font-size:clamp(26px,4vw,38px); margin-bottom:14px; }
+    h2 { font-size:20px; margin:28px 0 10px; color:#c7d2fe; }
+    p, li { color:var(--muted); margin-bottom:12px; }
+    pre { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px; overflow-x:auto; color:#e2e8f0; font-size:13px; margin:12px 0 20px; }
+    .btn { display:inline-block; padding:11px 20px; border-radius:9px; font-weight:700; text-decoration:none; margin-right:10px; }
+    .btn-pro { background:var(--amber); color:#09090f; }
+    .btn-out { background:var(--surface); color:#fff; border:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./" style="color:var(--accent);text-decoration:none;">← ContextPack Home</a></p>
+    <h1>Redact API Keys &amp; Secrets Locally Before Pasting to ChatGPT or Claude</h1>
+    <p>Never accidentally leak production keys into an AI prompt. ContextPack scans every file locally on your machine and replaces sensitive tokens with safe placeholders like <code>[REDACTED_OPENAI_KEY]</code> or <code>[REDACTED_ENV_SECRET]</code>.</p>
+    <h2>Supported Secret Patterns</h2>
+    <ul>
+      <li>OpenAI (<code>sk-...</code>, <code>sk-proj-...</code>) &amp; Anthropic (<code>sk-ant-...</code>)</li>
+      <li>GitHub Tokens (<code>ghp_</code>, <code>gho_</code>, <code>ghu_</code>, <code>ghs_</code>) &amp; AWS Access Keys (<code>AKIA...</code>)</li>
+      <li>Stripe Live/Test Keys, Google API Keys, JWTs &amp; <code>.env</code> <code>SECRET/TOKEN/PASSWORD</code> pairs</li>
+    </ul>
+    <h2>Run Locally in 1 Command</h2>
+    <pre>CONTEXTPACK_LICENSE_KEY=YOUR_KEY npx github:nanemones/contextpack . --xml --redact -o safe-prompt.xml</pre>
+    <p style="margin-top:24px;">
+      <a class="btn btn-pro" href="https://nicolastic1642.gumroad.com/l/contextpack-pro">Unlock Pro Secret Redaction — $9.99</a>
+      <a class="btn btn-out" href="https://github.com/nanemones/contextpack">View Source on GitHub</a>
+    </p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Dependency MCP Server for Packing Codebases (Claude, Cursor, Windsurf) — ContextPack</title>
+  <meta name="description" content="Run ContextPack as a local stdio MCP server in Claude Desktop, Cursor, or Windsurf to estimate tokens, pack repositories into XML/Markdown, and redact API secrets." />
+  <link rel="canonical" href="https://nanemones.github.io/contextpack/mcp-codebase-packer.html" />
+  <style>
+    :root { --bg:#09090f; --surface:#121321; --border:#252842; --text:#f8fafc; --muted:#94a3b8; --accent:#818cf8; --amber:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:780px; margin:0 auto; padding:48px 20px 80px; }
+    h1 { font-size:clamp(26px,4vw,38px); margin-bottom:14px; }
+    h2 { font-size:20px; margin:28px 0 10px; color:#c7d2fe; }
+    p, li { color:var(--muted); margin-bottom:12px; }
+    pre { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px; overflow-x:auto; color:#e2e8f0; font-size:13px; margin:12px 0 20px; }
+    .btn { display:inline-block; padding:11px 20px; border-radius:9px; font-weight:700; text-decoration:none; margin-right:10px; }
+    .btn-pro { background:var(--amber); color:#09090f; }
+    .btn-out { background:var(--surface); color:#fff; border:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./" style="color:var(--accent);text-decoration:none;">← ContextPack Home</a></p>
+    <h1>Local MCP Server to Pack Any Codebase for Claude &amp; Cursor</h1>
+    <p>ContextPack ships a zero-dependency stdio <strong>Model Context Protocol (MCP)</strong> server exposing <code>pack_codebase</code> and <code>estimate_tokens</code>. Respects <code>.gitignore</code>, skips binary assets, and keeps all source files 100% on your machine.</p>
+    <h2>1-Minute MCP Config (Claude Desktop / Cursor / Windsurf)</h2>
+    <pre>{
+  "mcpServers": {
+    "contextpack": {
+      "command": "npx",
+      "args": ["-y", "--package=github:nanemones/contextpack", "contextpack-mcp"],
+      "env": { "CONTEXTPACK_LICENSE_KEY": "" }
+    }
+  }
+}</pre>
+    <h2>Available MCP Tools</h2>
+    <ul>
+      <li><code>estimate_tokens</code> — Count tokens and list files before packing.</li>
+      <li><code>pack_codebase</code> — Pack any directory into Markdown (Free) or Claude XML + Secret Redaction + Skeleton Mode (Pro).</li>
+    </ul>
+    <p style="margin-top:24px;">
+      <a class="btn btn-pro" href="https://nicolastic1642.gumroad.com/l/contextpack-pro">Get Pro License ($9.99 once)</a>
+      <a class="btn btn-out" href="https://github.com/nanemones/contextpack">GitHub Repo</a>
+    </p>
+  </div>
+</body>
+</html>
